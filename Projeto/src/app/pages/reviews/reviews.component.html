@@ -1,0 +1,285 @@
+<div class="min-vh-100 d-flex flex-column min-vh-100">
+  <!-- Navbar -->
+  <app-navbar />
+
+  <!-- Main Layout with Sidebar -->
+  <div class="flex-grow-1">
+    <div class="container-fluid">
+      <div class="row flex-nowrap gap-3">
+        <!-- Sidebar -->
+        <div class="col-auto">
+          <app-sidebar></app-sidebar>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col container mt-4">
+          <!-- Header -->
+          <h2 *ngIf="userRole === 'Bibliotecário'">
+            Reviews por Aprovar ({{ pendingReviews.length }})
+          </h2>
+          <h2 *ngIf="userRole === 'Estudante'">
+            Minhas Reviews ({{ pendingReviews.length }})
+          </h2>
+          <hr class="title-underline" />
+
+          <!-- Empty State -->
+          <div *ngIf="pendingReviews.length === 0" class="text-center py-5">
+            <i
+              class="bi bi-check-circle text-success"
+              style="font-size: 3rem"
+            ></i>
+            <h4 class="mt-3">Não há reviews pendentes</h4>
+            <p class="text-muted">Todas as reviews foram moderadas!</p>
+          </div>
+
+          <!-- Reviews List -->
+          <div *ngIf="pendingReviews.length > 0" class="row">
+            <div *ngFor="let item of pendingReviews" class="col-12 mb-4">
+              <div class="card">
+                <div class="card-body">
+                  <div class="row">
+                    <!-- Book Cover -->
+                    <div class="col-md-2 book-image-container">
+                      <img
+                        [src]="item.book.imageUrl"
+                        class="book-image"
+                        [alt]="item.book.title"
+                      />
+                    </div>
+
+                    <!-- Book and Review Info -->
+                    <div class="col-md-8">
+                      <div class="card-title mb-2 h5">
+                        {{ item.book.title }}
+                      </div>
+                      <p class="text-muted mb-1">
+                        {{ item.book.authors.join(", ") }}
+                      </p>
+
+                      <hr class="my-3" />
+
+                      <div *ngIf="userRole === 'Estudante'" class="mb-2">
+                        <strong>Estado:</strong>
+                        {{ item.review.status }}
+                      </div>
+
+                      <div class="mb-2">
+                        <strong>Review de:</strong>
+                        {{ item.review.reviewerName }}
+                        <span class="ms-3">
+                          <strong>Classificação:</strong>
+                          <span class="text-warning">{{
+                            getStarRating(item.review.rating)
+                          }}</span>
+                        </span>
+                      </div>
+
+                      <div class="mb-2">
+                        <strong>Data:</strong>
+                        {{ item.review.reviewDate | date : "dd/MM/yyyy" }}
+                      </div>
+
+                      <div class="review-preview">
+                        <strong>Texto:</strong>
+                        <p class="mt-1 text-muted">
+                          {{
+                            item.review.reviewText.length > 150
+                              ? item.review.reviewText.substring(0, 150) + "..."
+                              : item.review.reviewText
+                          }}
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <div class="col-md-2 d-flex align-items-center">
+                      <button
+                        class="btn btn-primary w-100"
+                        (click)="openModerationModal(item)"
+                        *ngIf="userRole === 'Bibliotecário'"
+                      >
+                        <i class="bi bi-eye"></i> Moderar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Feedback Modal -->
+                <app-moderation-feedback
+                  [show]="showFeedbackModal"
+                  [type]="feedbackType"
+                  [title]="feedbackTitle"
+                  [message]="feedbackMessage"
+                  [moderationDetails]="feedbackDetails"
+                  (closed)="onFeedbackClosed()"
+                  (actionClicked)="onFeedbackAction($event)"
+                >
+                </app-moderation-feedback>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <app-footer />
+</div>
+
+<!-- Moderation Modal -->
+<div
+  *ngIf="showModerationModal"
+  class="modal show d-block"
+  tabindex="-1"
+  style="background-color: rgba(0, 0, 0, 0.5)"
+>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title h5">Moderar Review</div>
+        <button
+          type="button"
+          class="btn-close"
+          (click)="closeModerationModal()"
+        ></button>
+      </div>
+
+      <div class="modal-body" *ngIf="selectedReview">
+        <!-- Book Info -->
+        <div class="row mb-3">
+          <div class="col-md-3">
+            <div class="book-image-container">
+              <img
+                [src]="selectedReview.book.imageUrl"
+                class="book-image"
+                [alt]="selectedReview.book.title"
+              />
+            </div>
+          </div>
+          <div class="col-md-9">
+            <div class="h5">{{ selectedReview.book.title }}</div>
+            <p class="text-muted">
+              {{ selectedReview.book.authors.join(", ") }}
+            </p>
+            <p class="small">{{ selectedReview.book.description }}</p>
+          </div>
+        </div>
+
+        <hr />
+
+        <!-- Review Details -->
+        <div class="review-details">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <strong>Autor da Review:</strong>
+              {{ selectedReview.review.reviewerName }}
+            </div>
+            <div class="col-md-6">
+              <strong>Data:</strong>
+              {{ selectedReview.review.reviewDate | date : "dd/MM/yyyy" }}
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <strong>Classificação:</strong>
+            <span class="text-warning ms-2">{{
+              getStarRating(selectedReview.review.rating)
+            }}</span>
+            <span class="ms-2">({{ selectedReview.review.rating }}/5)</span>
+          </div>
+
+          <div class="mb-3">
+            <strong>Texto da Review:</strong>
+            <div class="mt-2 p-3 bg-light rounded">
+              {{ selectedReview.review.reviewText }}
+            </div>
+          </div>
+
+          <!-- Rejection Reason Field -->
+          <div *ngIf="showReasonField" class="mb-3">
+            <label for="rejectionReason" class="form-label">
+              <strong>Motivo da rejeição (opcional):</strong>
+            </label>
+            <textarea
+              id="rejectionReason"
+              class="form-control"
+              [(ngModel)]="rejectionReason"
+              rows="3"
+              placeholder="Adicione um motivo para a rejeição (ex: linguagem inadequada, conteúdo irrelevante...)"
+            >
+            </textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="closeModerationModal()"
+        >
+          Cancelar
+        </button>
+        <button
+          type="button"
+          class="btn btn-danger"
+          (click)="reject()"
+          *ngIf="!showReasonField"
+        >
+          <i class="bi bi-x-circle"></i> Rejeitar
+        </button>
+        <button
+          type="button"
+          class="btn btn-danger"
+          (click)="confirmReject()"
+          *ngIf="showReasonField"
+        >
+          <i class="bi bi-x-circle"></i> Confirmar Rejeição
+        </button>
+        <button type="button" class="btn btn-success" (click)="approve()">
+          <i class="bi bi-check-circle"></i> Aprovar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Dialog -->
+<div
+  *ngIf="showConfirmationDialog"
+  class="modal show d-block"
+  tabindex="-1"
+  style="background-color: rgba(0, 0, 0, 0.7)"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title h5">Confirmar Ação</div>
+      </div>
+
+      <div class="modal-body">
+        <p *ngIf="moderationAction === 'approve'">
+          Tem a certeza que deseja <strong>aprovar</strong> esta review?
+        </p>
+        <p *ngIf="moderationAction === 'reject'">
+          Tem a certeza que deseja <strong>rejeitar</strong> esta review?
+        </p>
+        <p class="text-muted small">Esta ação não pode ser desfeita.</p>
+      </div>
+
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="cancelConfirmation()"
+        >
+          Voltar
+        </button>
+        <button type="button" class="btn btn-primary" (click)="confirmAction()">
+          Sim, confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

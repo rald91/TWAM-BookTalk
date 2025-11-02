@@ -1,0 +1,60 @@
+<div class="book-grid-section">
+  <!-- Título da seção -->
+  <div class="row mb-3" *ngIf="title">
+    <div class="col-12">
+      <h2>{{ title }}</h2>
+      <hr class="title-underline" />
+    </div>
+  </div>
+
+  <!-- Grid de livros -->
+  <div class="row g-3">
+    <div class="col-sm-6 col-md-4 col-lg-3" *ngFor="let book of books">
+      <div class="card book-card h-100">
+        <!-- Imagem do livro -->
+        <div class="book-image-container">
+          <img
+            [src]="book.imageUrl"
+            [alt]="book.title"
+            class="card-img-top book-image"
+          />
+        </div>
+
+        <!-- Informações do livro -->
+        <div class="card-body d-flex flex-column">
+          <div class="card-title book-title h6" [title]="book.title">
+            {{ book.title }}
+          </div>
+          <p class="card-text book-authors text-muted small">
+            <i class="bi bi-person-lines-fill"></i>
+            {{ getAuthorsString(book.authors) }}
+          </p>
+          <p class="card-text book-description text-muted small flex-grow-1">
+            {{ book.description | slice : 0 : 80 }}...
+          </p>
+
+          <!-- Badges -->
+          <div class="book-badges">
+            <span
+              class="badge bg-primary"
+              *ngFor="let category of book.categories | slice : 0 : 2"
+            >
+              {{ category }}
+            </span>
+          </div>
+
+          <!-- Botão de ação -->
+          <div>
+            <a
+              [routerLink]="['/book-details', book.id]"
+              class="btn btn-outline-primary btn-sm"
+            >
+              <i class="bi bi-eye"></i>
+              Ver Detalhes
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

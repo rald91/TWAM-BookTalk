@@ -1,0 +1,86 @@
+.book-grid-section {
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.section-title {
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.title-underline {
+  border: none;
+  height: 2px;
+  background-color: #0058ad;
+  margin-bottom: 20px;
+}
+
+.book-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+  background-color: white;
+}
+
+.book-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.book-image-container {
+  height: 250px;
+  margin-bottom: 15px;
+}
+
+.book-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.book-title {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.book-authors {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.book-description {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.book-badges {
+  margin-bottom: 15px;
+}
+
+.book-badges .badge {
+  font-size: 12px;
+  padding: 4px 8px;
+  margin-right: 5px;
+  background-color: #0058ad;
+  color: white;
+  border-radius: 4px;
+}
+
+.book-card .btn {
+  background-color: #0058ad;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.book-card .btn:hover {
+  background-color: #0056b3;
+}

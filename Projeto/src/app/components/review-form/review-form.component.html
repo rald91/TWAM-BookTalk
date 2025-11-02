@@ -1,0 +1,123 @@
+<div
+  *ngIf="book"
+  class="modal fade show d-block"
+  tabindex="-1"
+  style="background-color: rgba(0, 0, 0, 0.5)"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <!-- Header -->
+      <div class="modal-header text-center pb-0">
+        <div class="w-100">
+          <div class="review-icon mb-3">
+            <i class="bi bi-pencil-square text-primary"></i>
+          </div>
+          <h4 class="modal-title text-primary">Escrever Review</h4>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <!-- Book Info -->
+        <div class="book-summary p-3 bg-light mb-4">
+          <h6 class="mb-3">Informações do Livro</h6>
+          <div class="row text-start">
+            <div class="col-3">
+              <img
+                [src]="book.imageUrl"
+                alt="Capa do Livro"
+                class="img-fluid rounded"
+              />
+            </div>
+            <div class="col-9">
+              <div class="mb-2"><strong>Título:</strong> {{ book.title }}</div>
+              <div class="mb-2">
+                <strong>Autor:</strong> {{ book.authors.join(", ") }}
+              </div>
+              <div class="mb-2">
+                <strong>Categoria:</strong> {{ book.categories[0] }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review Form -->
+        <form class="review-form">
+          <div class="rating mb-4">
+            <label class="form-label"><strong>Avaliação:</strong></label>
+            <div class="stars mt-2">
+              <ng-container *ngFor="let star of [1, 2, 3, 4, 5]">
+                <i
+                  class="bi me-1"
+                  [ngClass]="
+                    star <= rating ? 'bi-star-fill text-warning' : 'bi-star'
+                  "
+                  (click)="setRating(star)"
+                  style="cursor: pointer"
+                ></i>
+              </ng-container>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="review" class="form-label"
+              ><strong>A tua review:</strong></label
+            >
+            <textarea
+              id="review"
+              [(ngModel)]="reviewText"
+              name="review"
+              rows="4"
+              class="form-control"
+              placeholder="Escreve aqui a tua opinião sobre o livro..."
+            >
+            </textarea>
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer justify-content-center">
+        <button type="button" class="btn btn-secondary me-2" (click)="cancel()">
+          Cancelar
+        </button>
+        <button type="button" class="btn btn-primary" (click)="submitReview()">
+          Enviar avaliação
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div
+  *ngIf="showSuccessModal"
+  class="modal fade show d-block"
+  tabindex="-1"
+  style="background-color: rgba(0, 0, 0, 0.5)"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header text-center pb-0">
+        <div class="w-100">
+          <div class="success-icon mb-3">
+            <i class="bi bi-check-circle-fill text-success"></i>
+          </div>
+          <h4 class="modal-title text-success">Review Enviada!</h4>
+        </div>
+      </div>
+      <div class="modal-body text-center">
+        <p class="text-muted mb-4">A tua review irá ser processada.</p>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <button
+          type="button"
+          class="btn btn-success"
+          (click)="closeSuccessModal()"
+        >
+          OK
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

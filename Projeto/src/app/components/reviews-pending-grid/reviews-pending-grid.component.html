@@ -1,0 +1,66 @@
+<div class="book-grid-section">
+  <!-- Título da seção -->
+  <div class="row mb-3" *ngIf="title">
+    <div class="col-12">
+      <div class="section-title h3">{{ title }}</div>
+      <hr class="title-underline" />
+    </div>
+  </div>
+
+  <!-- Grid de reviews -->
+  <div class="row g-3">
+    <div
+      class="col-sm-6 col-md-4 col-lg-3"
+      *ngFor="let reviewWithBook of reviews"
+    >
+      <div class="card book-card h-100">
+        <!-- Imagem do livro -->
+        <div class="book-image-container">
+          <img
+            [src]="reviewWithBook.book.imageUrl"
+            [alt]="reviewWithBook.book.title"
+            class="card-img-top book-image"
+          />
+        </div>
+
+        <!-- Informações da review -->
+        <div class="card-body">
+          <div
+            class="card-title book-title h6"
+            [title]="reviewWithBook.book.title"
+          >
+            {{ reviewWithBook.book.title }}
+          </div>
+          <p class="card-text book-authors text-muted small mb-2">
+            <i class="bi bi-person me-1"></i>
+            {{ getAuthorsString(reviewWithBook.book.authors) }}
+          </p>
+
+          <hr />
+
+          <!-- Informações da review -->
+          <div class="review-info mb-2">
+            <p class="card-text mb-1">
+              <strong>Review de:</strong>
+              {{ reviewWithBook.review.reviewerName }}
+            </p>
+            <p class="card-text mb-2">
+              <strong>Rating:</strong>
+              <span class="text-warning">{{
+                getStarRating(reviewWithBook.review.rating)
+              }}</span>
+            </p>
+            <p class="card-text text-muted flex-grow-1">
+              <strong>Excerto:</strong><br />
+              "{{
+                reviewWithBook.review.reviewText.length > 60
+                  ? reviewWithBook.review.reviewText.substring(0, 60) + "..."
+                  : reviewWithBook.review.reviewText
+              }}"
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

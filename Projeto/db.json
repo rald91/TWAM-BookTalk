@@ -1,0 +1,479 @@
+{
+  "books": [
+    {
+      "id": "2",
+      "title": "Harry Potter e a Pedra Filosofal",
+      "authors": [
+        "J.K. Rowling"
+      ],
+      "description": "Harry Potter é um garoto órfão de 11 anos que vive com seus tios quando recebe uma carta que mudará sua vida.",
+      "publishedDate": "1997-06-26",
+      "publisher": "Presença",
+      "categories": [
+        "Fantasia",
+        "Juvenil"
+      ],
+      "language": "pt",
+      "isbn": "9789722344449",
+      "imageUrl": "https://img.wook.pt/images/harry-potter-e-a-pedra-filosofal-j-k-rowling/MXw0NjcyNXw3Njc5MnwxNDIwODAwMTI0MDAw/500x",
+      "source": "google-books",
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Memorial do Convento",
+      "authors": [
+        "José Saramago"
+      ],
+      "description": "Romance histórico que narra a construção do Convento de Mafra no século XVIII.",
+      "publishedDate": "1982-01-01",
+      "publisher": "Editorial Caminho",
+      "categories": [
+        "Romance Histórico",
+        "Literatura Portuguesa"
+      ],
+      "language": "pt",
+      "isbn": "9789722110525",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/pt/8/85/Memorial_do_convento_%2848%C2%AA_edi%C3%A7%C3%A3o%29.jpg",
+      "source": "manual",
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "6",
+      "title": "A Menina que Roubava Livros",
+      "authors": [
+        "Markus Zusak"
+      ],
+      "description": "História comovente sobre uma menina alemã durante a Segunda Guerra Mundial.",
+      "publishedDate": "2005-01-01",
+      "publisher": "Intrínseca",
+      "categories": [
+        "Drama",
+        "História"
+      ],
+      "language": "pt",
+      "isbn": "9788598078175",
+      "imageUrl": "https://img.wook.pt/images/a-rapariga-que-roubava-livros-markus-zusak/MXwyMDEwODR8MjcyMTA1fDE2ODQ3NDYxODcwMDA=/500x",
+      "source": "google-books",
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "7",
+      "title": "Os Maias",
+      "authors": [
+        "Eça de Queirós"
+      ],
+      "description": "Romance realista que retrata a decadência da aristocracia portuguesa do século XIX através da história da família Maia.",
+      "publishedDate": "1888-01-01",
+      "publisher": "Livros do Brasil",
+      "categories": [
+        "Romance",
+        "Literatura Portuguesa",
+        "Realismo"
+      ],
+      "language": "pt",
+      "isbn": "9789722504317",
+      "imageUrl": "https://img.bertrand.pt/images/os-maias-eca-de-queiros/NDV8MTYxODExMzB8MjY0MDgzMjB8MTcxNjQ1NjczMzAwMA==/500x",
+      "source": "manual",
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "8",
+      "title": "Ulisses",
+      "authors": [
+        "Maria Alberta Menéres"
+      ],
+      "description": "Adaptação da épica aventura de Ulisses para o público jovem, contando a lendária viagem de regresso a casa após a Guerra de Troia.",
+      "publishedDate": "1980-01-01",
+      "publisher": "Asa Editores",
+      "categories": [
+        "Literatura Juvenil",
+        "Mitologia",
+        "Aventura"
+      ],
+      "language": "pt",
+      "isbn": "9789724135461",
+      "imageUrl": "https://img.portoeditora.pt/images/ulisses-maria-alberta-meneres/NHwxNjY3MzgzOXwyNTg1OTUwOHwxNzAzODQxNDA1MDAwfHdlYnA=/300x",
+      "source": "manual",
+      "createdAt": "2025-01-01T00:00:00.000Z",
+      "updatedAt": "2025-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "725a400a-c612-45df-ae4d-e72ef394e0e0",
+      "title": "Alice no País das Maravilhas",
+      "authors": [
+        "Lewis Carroll"
+      ],
+      "description": "Alice no País das maravilhas é provavelmente o livro de fantasias mais famoso de todos os tempos. Nas aventuras da pequena Alice, tudo é possível, tudo é maravilhoso, e na sua jornada desde que cai pela toca do coelho, a menina encontra personagens inesquecíveis e que povoam os sonhos da nossa infância, como o Coelho Branco que anda sempre atraso, o Gato de Cheshire que não pára de rir, o Chapeleiro Louco, ou a Rainha de Copas, uma monarca com muito mau feitio e especial apetência por decapitações. ",
+      "publishedDate": "2010",
+      "publisher": "",
+      "categories": [
+        "Ficção"
+      ],
+      "language": "pt",
+      "isbn": "",
+      "imageUrl": "https://img.wook.pt/images/alice-no-pais-das-maravilhas-lewis-carroll/MXw0NjUzODMxfDI5NzM4MTB8MTM4MzU4MDA1MzAwMHx3ZWJw/550x",
+      "source": "manual"
+    },
+    {
+      "id": "0d1c8a06-64b4-4ade-a41c-4bd47111739b",
+      "title": "Mulherzinhas",
+      "authors": [
+        "Louisa May Alcott"
+      ],
+      "description": "As irmãs Meg, Jo, Beth e Amy conhecem algumas dificuldades depois da partida do seu pai para a guerra e dos problemas económicos que a família enfrenta. Mas o espírito lutador e de união que reinam naquele lar ajudam-nas a seguir em frente.\nQuer em casa quer nas relações com os amigos e vizinhos, elas conseguem surpreender e continuar e ser fiéis aos seus sonhos, vivendo cada dia com esperança e boa-disposição.\nUma história em que o amor e a coragem se revelam mais fortes do que todas as dificuldades que estas quatro raparigas, juntamente com a sua mãe, têm de enfrentar. ",
+      "publishedDate": "2011",
+      "publisher": "Oficina do Livro",
+      "categories": [
+        "Ficção"
+      ],
+      "language": "pt",
+      "isbn": "",
+      "imageUrl": "https://img.wook.pt/images/mulherzinhas-louisa-may-alcott/MXwxMTY4ODA2OHw3MjU5Mzk1fDEzODM1ODE0NDUwMDB8d2VicA==/550x",
+      "source": "manual"
+    },
+    {
+      "id": "4d17e6dc-6a88-44ad-ba79-582c01fdaaab",
+      "title": "As mais belas coisas do mundo",
+      "authors": [
+        "Valter Hugo Mãe"
+      ],
+      "description": "O meu avô perguntou quais seriam as mais belas coisas do mundo... Ele sorriu e quis saber se não haviam de ser a amizade, o amor, a honestidade e a generosidade, o ser-se fiel, educado, o ter-se respeito por cada pessoa.\nA história de um menino que, dentro do abraço do avô, procura encontrar respostas para os mistérios da vida. O avô, que tem ar de caçador de tesouros, revela-lhe o maior de todos para curar a tristeza e a despedida: o encanto. Um conto profundamente comovente sobre a força dos afetos e da memória dos avós. ",
+      "publishedDate": "2019",
+      "publisher": "Porto Editora ",
+      "categories": [
+        "Ficção"
+      ],
+      "language": "pt",
+      "isbn": "978-972-0-03194-5 ",
+      "imageUrl": "https://img.wook.pt/images/as-mais-belas-coisas-do-mundo-valter-hugo-mae/MXwyMzAwMTY3MnwyNzg4NDk0OHwxNzM3NzIxMTE5MDAwfHdlYnA=/550x",
+      "source": "manual"
+    },
+    {
+      "id": "4e006015-38ad-48e1-b71a-e0751983fa89",
+      "title": "As Aventuras de Tom Sawyer",
+      "authors": [
+        "Mark Twain"
+      ],
+      "description": "Há um rapaz que só se mete em sarilhos, odeia as segundas-feiras, a escola e a catequese; quer ser pirata, ladrão e assaltar casas assombradas! Esse rapaz chama-se Tom Sawyer e, se leres as suas histórias, verás como, no fundo, apesar da matreirice, é um jovem muito corajoso e com um coração de ouro. Descobre ainda o que Huckleberry Finn, o seu melhor amigo, tem a dizer sobre as aventuras da sua quadrilha.",
+      "publishedDate": "2019",
+      "publisher": "Porto Editora",
+      "categories": [
+        "Ficção"
+      ],
+      "language": "pt",
+      "isbn": "978-972-0-73017-6 ",
+      "imageUrl": "https://img.wook.pt/images/as-aventuras-de-tom-sawyer-mark-twain/MXwyMjc5Nzc0MHwyNzgyOTkzMXwxNjU3NjQwMDU3MDAwfHdlYnA=/550x",
+      "source": "manual"
+    },
+    {
+      "id": "c4aa95f6-6c5d-4601-b281-be5939498c01",
+      "title": "As aventuras do Capitão Cueca",
+      "authors": [
+        "Dav Pilkey"
+      ],
+      "description": "Edição com uma seção exclusiva de curiosidades! Jorge e Haroldo são vizinhos e estudam juntos na escola Jerome Horwitz. Eles adoram contar piadas e fazer estripulias por onde passam. Mas o que eles mais amam mesmo é escrever histórias em quadrinhos, e juntos inventaram o maior super-herói de todos os tempos: o incrível... Capitão Cueca! Esse destemido guerreiro tem umas manias meio esquisitas quanto ao jeito de se vestir e uma identidade tão secreta que nem ele mesmo sabe quem é, mas está sempre pronto para lutar por justiça - e para fazer você rir até cair! Indicado para leitores a partir de 6 anos.",
+      "publishedDate": "2017-04-20",
+      "publisher": "Editora Schwarcz - Companhia das Letras",
+      "categories": [
+        "Juvenile Fiction"
+      ],
+      "language": "pt-BR",
+      "isbn": "9788543809717",
+      "imageUrl": "http://books.google.com/books/content?id=NF-zDgAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+      "source": "google-books"
+    },
+    {
+      "id": "45e3ab63-0d7a-4c0e-a99e-07e493f36dae",
+      "title": "As emoções pegam-se?",
+      "authors": [
+        "Susana Amorim"
+      ],
+      "description": "O Tomás estava a vestir-se para ir para a escola quando a irmã entrou à pressa no seu quarto, pois queria perguntar-lhe uma coisa importante.» Qual seria a pergunta que a irmã do Tomás lhe queria fazer? E o que terá acontecido depois?\nÉ assim que começa esta história, que poderia ser a de qualquer um de nós. Uma história que mostra (a miúdos e graúdos!) que o que sentimos pode “contagiar” as pessoas à nossa volta — para o bem e para o mal!\n",
+      "publishedDate": "2025",
+      "publisher": "Porto Editora",
+      "categories": [
+        "Ficção"
+      ],
+      "language": "pt",
+      "isbn": "978-972-0-72128-0",
+      "imageUrl": "https://img.wook.pt/images/as-emocoes-pegam-se-susana-amorim/MXwzMTMwOTI4N3wyNzc5MDMxOXwxNzQ3NjY2NDE0MDAwfHdlYnA=/550x",
+      "source": "manual"
+    },
+    {
+      "id": "37224e2a-b9ba-429e-bf39-a44882231725",
+      "title": "Introduction to Greek Mythology for Kids",
+      "authors": [
+        "Richard Marcus",
+        "Natalie Buczynsky",
+        "Jonathan Shelnutt"
+      ],
+      "description": "Discover the exciting and fascinating world of Greek and Roman gods, goddesses, monsters, and heroes, from Zeus and Athena to Hercules, Medusa, and more! Take a journey through Mount Olympus, Ancient Greece, and Ancient Rome with this collection of the greatest tales found in Greek and Roman mythology. From origin stories to family drama, you’ll learn about the most powerful Olympic gods including Zeus, Hera, Poseidon, Athena, Apollo, Artemis, Aphrodite, Hades, and more. But this book has more than just gods and goddesses! You’ll also discover the dangerous and intriguing world of ancient monsters, fantastical creatures, and mortal heroes that populate some of the most awesome stories from the time, including: Atlas, who carries the weight of the world on his shoulders Kronos, a Titan who swallows his newborn children Persephone, a kidnapped goddess who becomes queen of the Underworld Minotaur, a half-bull, half-man imprisoned in a labyrinth Hydra, a poisonous serpent who grows two heads when one is severed Sirens, sea nymphs whose irresistible singing lures sailors to their doom All of these tales and more are written in a fun, kid-friendly manner, perfect for children interested in history or for fans of the Percy Jackson series.",
+      "publishedDate": "2021-05-11",
+      "publisher": "Simon and Schuster",
+      "categories": [
+        "Juvenile Nonfiction"
+      ],
+      "language": "en",
+      "isbn": "9781646041916",
+      "imageUrl": "http://books.google.com/books/content?id=Rh0pEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "source": "google-books"
+    },
+    {
+      "id": "52b0979b-a24d-4ea5-9c4c-acac7ceb836a",
+      "title": "Legends of Norse Mythology",
+      "authors": [
+        "Tom Birkett"
+      ],
+      "description": "Legends of Norse Mythology is afully illustrated encyclopedia of Norse gods, giants, monsters and heroes featuring beautiful and otherworldly illustrations from Isabella Mazzanti and enchanting text from Old English scholar and Norse mythology expert Dr Thomas Birkett.",
+      "publishedDate": "2023-10-03",
+      "publisher": "",
+      "categories": [
+        "Juvenile Nonfiction"
+      ],
+      "language": "en",
+      "isbn": "9780711260771",
+      "imageUrl": "http://books.google.com/books/content?id=Wh-yEAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&source=gbs_api",
+      "source": "google-books"
+    },
+    {
+      "id": "c3863757-7709-4a54-bc50-9635720ead1f",
+      "title": "Harry Potter e o Cálice de Fogo",
+      "authors": [
+        "J.K. Rowling"
+      ],
+      "description": "Haverá três tarefas, espaçadas durante o ano letivo, que servirão para testar os campeões de diferentes maneiras... sua perícia em magia, sua coragem, seus poderes de dedução e, naturalmente, sua capacidade de enfrentar o perigo.' O Torneio Tribruxo será realizado em Hogwarts. Apenas bruxos acima dos dezessete anos de idade podem se inscrever - mas isso não impede que Harry sonhe em vencer a competição. E então, no Dia das Bruxas, quando o Cálice de Fogo faz sua seleção, Harry se surpreende ao ver que seu nome é um dos que a taça mágica escolhe. Ele terá de enfrentar tarefas mortais, dragões e bruxos das trevas, mas com a ajuda de seus melhores amigos, Ron e Hermione, talvez ele consiga sair dessa - vivo!",
+      "publishedDate": "2015-12-08",
+      "publisher": "Pottermore Publishing",
+      "categories": [
+        "Juvenile Fiction"
+      ],
+      "language": "pt-BR",
+      "isbn": "9781781103715",
+      "imageUrl": "http://books.google.com/books/content?id=ZDgQCwAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+      "source": "google-books"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "1",
+      "bookId": "2",
+      "userId": "3",
+      "reviewerName": "Alice Santos",
+      "rating": 5,
+      "reviewText": "Excelente livro! A história é envolvente e os personagens são muito bem desenvolvidos. Recomendo vivamente!",
+      "reviewDate": "2025-06-17",
+      "status": "pending"
+    },
+    {
+      "id": "2",
+      "bookId": "2",
+      "userId": "2",
+      "reviewerName": "João Santos",
+      "rating": 4,
+      "reviewText": "Muito bom livro, mas o final poderia ser melhor. No geral, vale a pena ler.",
+      "reviewDate": "2025-06-12",
+      "status": "pending"
+    },
+    {
+      "id": "5",
+      "bookId": "3",
+      "userId": "2",
+      "reviewerName": "Ana Ferreira",
+      "rating": 5,
+      "reviewText": "Saramago é um génio! Este livro é uma obra-prima da literatura portuguesa.",
+      "reviewDate": "2025-06-18",
+      "status": "rejected"
+    },
+    {
+      "id": "6",
+      "bookId": "5",
+      "userId": "5",
+      "reviewerName": "Carlos Lima",
+      "rating": 4,
+      "reviewText": "Thriller muito envolvente, mantém-nos sempre em suspense.",
+      "reviewDate": "2025-06-19",
+      "status": "approved"
+    },
+    {
+      "id": "c279",
+      "bookId": "3",
+      "userId": "1",
+      "reviewerName": "Rita Dias",
+      "reviewText": "sad",
+      "rating": 4,
+      "reviewDate": "2025-06-21T14:06:35.952Z",
+      "status": "rejected"
+    },
+    {
+      "id": "ae5ebeb3-ceb2-4d63-adcb-79914767ef69",
+      "bookId": "2",
+      "userId": "1",
+      "reviewerName": "Rita Dias",
+      "reviewText": "",
+      "rating": 4,
+      "reviewDate": "2025-06-24T09:54:23.208Z",
+      "status": "rejected"
+    },
+    {
+      "id": "0a5c29be-b41a-4213-877b-95a583aba911",
+      "bookId": "e2284047-84ab-444d-bb54-cc59da5d9c08",
+      "userId": "1",
+      "reviewerName": "Rita Dias",
+      "reviewText": "Gostei muito",
+      "rating": 5,
+      "reviewDate": "2025-06-24T19:07:33.325Z",
+      "status": "approved"
+    },
+    {
+      "id": "15cbdee0-d6ee-4a52-8772-17c66ed612b8",
+      "bookId": "bdd15d69-48d1-4d31-bfc9-704e585be2d5",
+      "userId": "1",
+      "reviewerName": "Rita Dias",
+      "reviewText": "Muito bom!",
+      "rating": 5,
+      "reviewDate": "2025-06-24T19:21:36.416Z",
+      "status": "approved"
+    },
+    {
+      "id": "e0ff0bf6-f47f-4683-9885-ba8ed653fa70",
+      "bookId": "6f78f059-31fb-4b18-8a90-0b1f1b550ea8",
+      "userId": "1",
+      "reviewerName": "Rita Dias",
+      "reviewText": "Bom",
+      "rating": 4,
+      "reviewDate": "2025-06-24T19:34:54.811Z",
+      "status": "approved"
+    },
+    {
+      "id": "aca4a435-a1cd-44a8-95af-cd727f604fba",
+      "bookId": "6f78f059-31fb-4b18-8a90-0b1f1b550ea8",
+      "userId": "1",
+      "reviewerName": "Rita Dias",
+      "reviewText": "Bom",
+      "rating": 4,
+      "reviewDate": "2025-06-24T19:37:59.474Z",
+      "status": "rejected",
+      "rejectionReason": "sdad"
+    },
+    {
+      "id": "5a314b9c-3ac9-45a5-b677-45d2a86a0285",
+      "bookId": "6f78f059-31fb-4b18-8a90-0b1f1b550ea8",
+      "userId": "1",
+      "reviewerName": "Rita Dias",
+      "reviewText": "Bom",
+      "rating": 4,
+      "reviewDate": "2025-06-24T19:39:46.719Z",
+      "status": "rejected",
+      "rejectionReason": "Pouco informativo"
+    },
+    {
+      "id": "50c324cd-418f-4adc-941c-092de4d57e01",
+      "bookId": "2",
+      "userId": "1",
+      "reviewerName": "Rita Dias",
+      "reviewText": "Gostei muito",
+      "rating": 4,
+      "reviewDate": "2025-06-24T20:25:22.574Z",
+      "status": "approved"
+    },
+    {
+      "id": "b42ad5b8-df83-4dc2-bf5a-2263b0680717",
+      "bookId": "3",
+      "userId": "1",
+      "reviewerName": "Rita Dias",
+      "reviewText": "",
+      "rating": 3,
+      "reviewDate": "2025-06-24T21:04:59.620Z",
+      "status": "rejected"
+    },
+    {
+      "id": "200cec20-e4da-4066-839d-25adae4054d9",
+      "bookId": "725a400a-c612-45df-ae4d-e72ef394e0e0",
+      "userId": "1",
+      "reviewerName": "Rita Dias",
+      "reviewText": "Livro fascinante, mas confuso.",
+      "rating": 4,
+      "reviewDate": "2025-06-24T07:28:06.259Z",
+      "status": "pending"
+    },
+    {
+      "id": "057c4ce2-25fd-48f6-bcc8-cf9031edf217",
+      "bookId": "8",
+      "userId": "1",
+      "reviewerName": "Rita Dias",
+      "reviewText": "Interessante.",
+      "rating": 3,
+      "reviewDate": "2025-06-24T07:28:28.001Z",
+      "status": "pending"
+    },
+    {
+      "id": "a8e7fabb-0653-4d65-b86e-3ad8a6cdfb82",
+      "bookId": "7",
+      "userId": "1",
+      "reviewerName": "Rita Dias",
+      "reviewText": "hi",
+      "rating": 3,
+      "reviewDate": "2025-06-26T07:36:24.361Z",
+      "status": "rejected"
+    },
+    {
+      "id": "476ecd2d-b0b6-45af-95ad-a7844b448ae2",
+      "bookId": "0d1c8a06-64b4-4ade-a41c-4bd47111739b",
+      "userId": "1",
+      "reviewerName": "Rita Dias",
+      "reviewText": "Gostei muito, recomendo!",
+      "rating": 4,
+      "reviewDate": "2025-06-27T14:36:34.765Z",
+      "status": "approved"
+    }
+  ],
+  "reservations": [
+    {
+      "id": "a9cc",
+      "bookId": "4e006015-38ad-48e1-b71a-e0751983fa89",
+      "userId": "1",
+      "userName": "Rita Dias",
+      "bookTitle": "As Aventuras de Tom Sawyer",
+      "bookImage": "https://img.wook.pt/images/as-aventuras-de-tom-sawyer-mark-twain/MXwyMjc5Nzc0MHwyNzgyOTkzMXwxNjU3NjQwMDU3MDAwfHdlYnA=/550x",
+      "bookAuthors": [
+        "Mark Twain"
+      ],
+      "startDate": "2025-06-27",
+      "endDate": "2025-07-04",
+      "status": "active"
+    },
+    {
+      "id": "3fca",
+      "bookId": "45e3ab63-0d7a-4c0e-a99e-07e493f36dae",
+      "userId": "1",
+      "userName": "Rita Dias",
+      "bookTitle": "As emoções pegam-se?",
+      "bookImage": "https://img.wook.pt/images/as-emocoes-pegam-se-susana-amorim/MXwzMTMwOTI4N3wyNzc5MDMxOXwxNzQ3NjY2NDE0MDAwfHdlYnA=/550x",
+      "bookAuthors": [
+        "Susana Amorim"
+      ],
+      "startDate": "2025-06-27",
+      "endDate": "2025-07-09",
+      "status": "active"
+    },
+    {
+      "id": "b0b9",
+      "bookId": "c3863757-7709-4a54-bc50-9635720ead1f",
+      "userId": "1",
+      "userName": "Rita Dias",
+      "bookTitle": "Harry Potter e o Cálice de Fogo",
+      "bookImage": "http://books.google.com/books/content?id=ZDgQCwAAQBAJ&printsec=frontcover&img=1&zoom=1&source=gbs_api",
+      "bookAuthors": [
+        "J.K. Rowling"
+      ],
+      "startDate": "2025-06-30",
+      "endDate": "2025-07-10",
+      "status": "active"
+    }
+  ]
+}

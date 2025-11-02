@@ -1,0 +1,88 @@
+<div class="min-vh-100 d-flex flex-column min-vh-100">
+  <!-- Navbar -->
+  <app-navbar />
+
+  <!-- Main Layout with Sidebar -->
+  <div class="flex-grow-1">
+    <div class="container-fluid">
+      <div class="row flex-nowrap gap-3">
+        <!-- Sidebar -->
+        <div class="col-auto">
+          <app-sidebar></app-sidebar>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col container mt-4">
+          <!-- Conteúdo para Bibliotecário -->
+          <div *ngIf="userRole === 'Bibliotecário'">
+            <div class="mb-4">
+              <div class="mb-3">
+                <h2
+                  class="clickable-title"
+                  (click)="navigateToReservations()"
+                  [class.disabled]="weekReservationsCount === 0"
+                >
+                  Reservas da semana ({{ weekReservationsCount }})
+                  <hr class="title-underline" />
+                </h2>
+              </div>
+              <app-reservations-grid
+                [reservations]="getWeekReservations.slice(0, 4)"
+                [title]="''"
+              >
+              </app-reservations-grid>
+            </div>
+
+            <!-- Seção: Reviews por aprovar -->
+            <div class="mb-4">
+              <div class="mb-3">
+                <h2
+                  class="clickable-title"
+                  (click)="navigateToModeration()"
+                  [class.disabled]="pendingReviewsCount === 0"
+                >
+                  Reviews por aprovar ({{ pendingReviewsCount }})
+                  <hr class="title-underline" />
+                </h2>
+              </div>
+              <app-reviews-pending-grid
+                [reviews]="pendingReviewsWithBooks.slice(0, 4)"
+                [title]="''"
+              >
+              </app-reviews-pending-grid>
+
+              <!-- Mensagem quando não há reviews pendentes -->
+              <div
+                *ngIf="pendingReviewsCount === 0"
+                class="text-center bg-light"
+              >
+                <i
+                  class="bi bi-check-circle text-success"
+                  style="font-size: 2rem"
+                ></i>
+                <p class="mt-2 mb-0">Não há reviews pendentes de moderação!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conteúdo para outros utilizadores -->
+          <div *ngIf="userRole !== 'Bibliotecário'">
+            <!-- Seção: Livros que podes gostar -->
+            <app-book-grid
+              [books]="recommendedBooks"
+              title="Livros que podes gostar"
+            >
+            </app-book-grid>
+
+            <!-- Seção: As nossas novidades -->
+            <app-book-grid [books]="newBooks" title="As nossas novidades">
+            </app-book-grid>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <app-footer />
+</div>

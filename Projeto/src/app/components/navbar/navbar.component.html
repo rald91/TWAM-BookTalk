@@ -1,0 +1,39 @@
+<nav class="navbar">
+  <!-- Logo + Texto -->
+  <div class="logo-wrapper">
+    <div class="logo-icon">
+      <i class="bi bi-book logo-bootstrap-icon"></i>
+    </div>
+    <div class="logo-text">
+      <strong>BookTalk</strong>
+      <p class="logo-subtitle">Biblioteca digital para 2º e 3º ciclos</p>
+    </div>
+  </div>
+
+  <!-- Barra de Pesquisa -->
+  <div class="search-bar">
+    <label for="search-input" class="visually-hidden">Pesquisar</label>
+    <input
+      id="search-input"
+      type="text"
+      placeholder="Pesquisar livros..."
+      #searchInput
+    />
+    <button
+      type="button"
+      (click)="searchBooks(searchInput.value)"
+      class="btn btn-primary"
+    >
+      Pesquisar
+    </button>
+  </div>
+
+  <!-- Info do User + Logout -->
+  <div class="user-info">
+    <div class="user-details">
+      <strong>{{ userName }}</strong>
+      <span>{{ userRole }}</span>
+    </div>
+    <button (click)="logout()" class="logout-btn" type="button">Sair</button>
+  </div>
+</nav>

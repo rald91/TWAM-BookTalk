@@ -1,0 +1,33 @@
+<div class="min-vh-100 d-flex flex-column min-vh-100">
+  <!-- Navbar -->
+  <app-navbar />
+
+  <!-- Main Layout with Sidebar -->
+  <div class="flex-grow-1">
+    <div class="container-fluid">
+      <div class="row flex-nowrap gap-3">
+        <!-- Sidebar -->
+        <div class="col-auto">
+          <app-sidebar></app-sidebar>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col container mt-4">
+          <h2>Catálogo de Livros</h2>
+          <hr class="title-underline" />
+
+          <!-- Mostra o grid de livros -->
+          <div *ngIf="books.length === 0" class="alert alert-warning">
+            Nenhum livro encontrado para a pesquisa.
+          </div>
+          <app-book-grid [books]="books" [title]="''">
+            <!-- Deixas o title em branco para não duplicar o título -->
+          </app-book-grid>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <app-footer></app-footer>
+  </div>
+</div>

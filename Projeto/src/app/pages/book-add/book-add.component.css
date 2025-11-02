@@ -1,0 +1,77 @@
+/* Book Add Page Styles */
+
+.title-underline {
+  border: none;
+  height: 2px;
+  background-color: #0058ad;
+  margin-bottom: 20px;
+}
+
+/* Container centralizado e espaçamento */
+.add-book-container {
+  padding: 0;
+  background-color: transparent;
+  min-height: unset;
+}
+
+/* Cartão principal */
+.card {
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e9ecef;
+}
+
+/* Título igual ao book-details */
+.book-title {
+  color: #495057;
+  font-weight: 700;
+}
+
+/* Tabs */
+.tabs .btn {
+  font-weight: 500;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  color: #555;
+}
+
+.tabs .btn.active {
+  border-bottom: 3px solid #0058ad;
+  color: #0058ad;
+}
+
+.tabs .btn:hover {
+  color: #0058ad;
+  border-bottom: 3px solid #0058ad;
+}
+
+/* Conteúdo */
+.content {
+  padding: 0;
+}
+
+/* Botão fechar */
+.btn-close {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: #999;
+  cursor: pointer;
+}
+.btn-close:hover {
+  color: #000;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .card {
+    padding: 1rem !important;
+  }
+  .book-title {
+    font-size: 1.5rem;
+  }
+  .tabs .btn {
+    font-size: 1rem;
+    padding: 0.75rem 0.5rem;
+  }
+}

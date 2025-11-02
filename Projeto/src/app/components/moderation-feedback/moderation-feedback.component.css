@@ -1,0 +1,62 @@
+.modal {
+  z-index: 2;
+}
+
+.modal-backdrop {
+  z-index: 1;
+}
+
+.moderation-summary {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+}
+
+.success-icon i {
+  font-size: 4rem;
+}
+
+.modal-title {
+  font-weight: 600;
+}
+
+.text-warning {
+  color: #ffc107;
+}
+
+.btn {
+  border-radius: 0.375rem;
+  font-weight: 500;
+}
+
+.btn:hover {
+  background-color: #0056b3;
+}
+
+.modal-dialog {
+  margin: 1.75rem auto;
+  max-width: 500px;
+}
+
+.modal-content {
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.alert {
+  margin-bottom: 0;
+}
+
+.row {
+  margin: 0;
+}
+
+.col-12 {
+  padding: 0.25rem 0;
+}
+
+@media (max-width: 576px) {
+  .modal-dialog {
+    max-width: 95vw !important;
+    margin: 1rem auto;
+  }
+}

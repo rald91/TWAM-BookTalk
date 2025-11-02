@@ -1,0 +1,47 @@
+/* catalog.component.css */
+
+/* Layout principal da página de catálogo */
+.catalog-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.title-underline {
+  border: none;
+  height: 2px;
+  background-color: #0058ad;
+  margin-bottom: 20px;
+}
+
+/* Container central com barra lateral e conteúdo */
+.catalog-main {
+  display: flex;
+  flex: 1;
+}
+
+/* Estilo da barra lateral */
+.catalog-sidebar {
+  width: 250px;
+  background-color: #ffffff;
+  border-right: 1px solid #dee2e6;
+  padding: 1rem;
+}
+
+/* Conteúdo principal do catálogo (onde fica o grid) */
+.catalog-content {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+/* Responsividade: esconde a sidebar em telas menores */
+@media (max-width: 768px) {
+  .catalog-sidebar {
+    display: none;
+  }
+
+  .catalog-content {
+    padding: 1rem;
+  }
+}

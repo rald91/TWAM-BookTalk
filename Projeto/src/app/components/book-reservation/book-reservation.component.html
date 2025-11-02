@@ -1,0 +1,104 @@
+<div
+  class="modal fade show d-block"
+  tabindex="-1"
+  style="background-color: rgba(0, 0, 0, 0.5)"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="h5 modal-title">Reservar Livro</div>
+        <button type="button" class="btn-close" (click)="cancel()"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <div class="h6 fw-bold">{{ bookTitle }}</div>
+          <p class="text-muted">
+            Selecione o período da reserva (máximo 2 semanas)
+          </p>
+        </div>
+
+        <div class="mb-3">
+          <label for="startDate" class="form-label"
+            >Data de início da reserva:</label
+          >
+          <input
+            type="date"
+            id="startDate"
+            class="form-control"
+            [(ngModel)]="selectedStartDate"
+            [min]="minDate"
+            (change)="onStartDateChange()"
+          />
+          <div class="form-text">Selecione quando quer começar a reserva</div>
+        </div>
+
+        <div class="mb-3" *ngIf="selectedStartDate">
+          <label for="endDate" class="form-label"
+            >Data de fim da reserva:</label
+          >
+          <input
+            type="date"
+            id="endDate"
+            class="form-control"
+            [(ngModel)]="selectedEndDate"
+            [min]="minEndDate"
+            [max]="maxEndDate"
+          />
+          <div class="form-text">Máximo de 2 semanas (14 dias)</div>
+        </div>
+
+        <div
+          *ngIf="selectedStartDate && selectedEndDate && isValidReservation()"
+          class="alert alert-success"
+        >
+          <h6 class="alert-heading">✓ Resumo da Reserva</h6>
+          <hr />
+          <p class="mb-1"><strong>Livro:</strong> {{ bookTitle }}</p>
+          <p class="mb-1">
+            <strong>Data de início:</strong> {{ formatDate(selectedStartDate) }}
+          </p>
+          <p class="mb-1">
+            <strong>Data de fim:</strong> {{ formatDate(selectedEndDate) }}
+          </p>
+          <p class="mb-0">
+            <strong>Duração:</strong> {{ calculateDuration() }}
+            {{ calculateDuration() === 1 ? "dia" : "dias" }}
+          </p>
+        </div>
+
+        <div
+          *ngIf="selectedStartDate && selectedEndDate && !isValidReservation()"
+          class="alert alert-danger"
+        >
+          <h6 class="alert-heading">⚠ Reserva Inválida</h6>
+          <hr />
+          <p class="mb-0">A duração da reserva deve ser entre 1 e 14 dias.</p>
+        </div>
+
+        <div *ngIf="!selectedStartDate" class="alert alert-info">
+          Selecione a data de início para continuar.
+        </div>
+
+        <div
+          *ngIf="selectedStartDate && !selectedEndDate"
+          class="alert alert-warning"
+        >
+          Agora selecione a data de fim da reserva.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="cancel()">
+          Cancelar
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="!isValidReservation()"
+          (click)="confirmReservation()"
+        >
+          Confirmar Reserva
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

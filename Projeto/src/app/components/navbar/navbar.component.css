@@ -1,0 +1,89 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f9fafb;
+  padding: 10px 20px;
+  border-bottom: 2px solid #0058ad;
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.logo-bootstrap-icon {
+  font-size: 24px; /* aumenta só o livro */
+  color: white; /* mantém cor branca no ícone */
+}
+
+/* Logo Icon (o ícone redondo) */
+.logo-icon {
+  display: inline-flex;
+  padding: 1rem;
+  background: linear-gradient(135deg, #0058ad, #8b5cf6);
+  border-radius: 0.5rem; /* reduzido: só cantos arredondados suaves */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  margin-right: 10px; /* espaço entre ícone e texto */
+}
+
+/* Texto ao lado do logo */
+.logo-text {
+  display: flex;
+  font-size: 1.5rem;
+  flex-direction: column;
+}
+
+.logo-text strong {
+  font-size: 1.28rem;
+  color: #111827;
+}
+
+.logo-subtitle {
+  font-size: 1.15rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.search-bar {
+  max-width: 300px;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem; /* Bootstrap gap-1 equivalent */
+}
+
+.search-bar input { 
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1.2rem; 
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  font-size: 1.09rem;
+}
+
+.logout-btn {
+  padding: 4px 8px;
+  border: 1px solid #0058ad;
+  background-color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #0058ad;
+}
+
+.logout-btn:hover {
+  background-color: #0058ad;
+  color: white;
+}

@@ -1,0 +1,23 @@
+<div class="sidebar-container bg-light p-3" [class.collapsed]="isCollapsed">
+  <button
+    class="btn btn-light btn-sm mb-3 d-inline-flex align-items-center"
+    (click)="isCollapsed = !isCollapsed"
+    aria-label="Colapsar sidebar"
+  >
+    <i
+      class="bi"
+      [ngClass]="isCollapsed ? 'bi-chevron-right' : 'bi-chevron-left'"
+    ></i>
+  </button>
+  <nav class="nav flex-column">
+    <a
+      *ngFor="let item of menuItems"
+      [routerLink]="item.route"
+      class="nav-link d-flex align-items-center py-2 px-3 mb-1 rounded text-decoration-none sidebar-link"
+      routerLinkActive="active"
+    >
+      <i class="{{ item.icon }}" [ngClass]="isCollapsed ? '' : 'me-2'"></i>
+      <span>{{ item.label }}</span>
+    </a>
+  </nav>
+</div>

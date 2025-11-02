@@ -1,0 +1,60 @@
+.review-preview p {
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+
+.book-image-container {
+  height: 250px;
+  min-width: 150px;
+  max-width: 200px; 
+  margin-bottom: 15px; 
+  margin-right: 15px;
+}
+
+.book-image {
+  width: 100%;
+  height: 100%;
+  min-width: 150px;
+  object-fit: contain;
+}
+
+.title-underline {
+  border: none;
+  height: 2px;
+  background-color: #0058ad;
+  margin-bottom: 20px;
+}
+
+.card {
+  border: 1px solid #dee2e6;
+}
+
+.card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.modal {
+  z-index: 2;
+}
+
+.review-details .bg-light {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+}
+
+.badge {
+  font-size: 0.875rem;
+}
+
+.text-warning {
+  color: #ffc107;
+}
+
+.btn {
+  border-radius: 0.375rem;
+  min-width: 150px;
+}
+
+.card-body {
+  padding: 1.5rem;
+}

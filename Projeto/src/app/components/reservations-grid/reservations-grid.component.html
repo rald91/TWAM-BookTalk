@@ -1,0 +1,56 @@
+<div class="book-grid-section">
+  <!-- Título da seção -->
+  <div class="row mb-3" *ngIf="title">
+    <div class="col-12">
+      <div class="section-title h3">{{ title }}</div>
+      <hr class="title-underline" />
+    </div>
+  </div>
+
+  <!-- Grid de reviews -->
+  <div class="row g-3">
+    <div
+      class="col-sm-6 col-md-4 col-lg-3"
+      *ngFor="let reservation of reservations"
+    >
+      <div class="card book-card h-100">
+        <!-- Imagem do livro -->
+        <div class="book-image-container">
+          <img
+            [src]="reservation.bookImage"
+            [alt]="reservation.bookTitle"
+            class="card-img-top book-image"
+          />
+        </div>
+
+        <!-- Informações da reserva -->
+        <div class="card-body">
+          <div class="card-title book-title h6" [title]="reservation.bookTitle">
+            {{ reservation.bookTitle }}
+          </div>
+          <p class="card-text book-authors text-muted mb-2">
+            <i class="bi bi-person me-1"></i>
+            {{ getAuthorsString(reservation.bookAuthors) }}
+          </p>
+
+          <hr />
+
+          <div class="reservation-info">
+            <p class="card-text mb-1">
+              <strong>Reservado por:</strong>
+              {{ reservation.userName }}
+            </p>
+            <p class="card-text mb-1">
+              <strong>Inicio:</strong>
+              {{ reservation.startDate }}
+            </p>
+            <p class="card-text">
+              <strong>Fim:</strong>
+              {{ reservation.endDate }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,117 @@
+<div
+  *ngIf="show"
+  class="modal fade show d-block"
+  tabindex="-1"
+  style="background-color: rgba(0, 0, 0, 0.5)"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <!-- Success Modal -->
+      <div *ngIf="type === 'success'" class="modal-success">
+        <div class="modal-header text-center pb-0">
+          <div class="w-100">
+            <div class="success-icon mb-3">
+              <i class="bi bi-check-circle-fill text-success"></i>
+            </div>
+            <h4 class="modal-title text-success">
+              {{ title || "Reserva Confirmada!" }}
+            </h4>
+          </div>
+        </div>
+        <div class="modal-body text-center">
+          <p class="text-muted mb-4">
+            {{ message || "A sua reserva foi criada com sucesso." }}
+          </p>
+
+          <div
+            *ngIf="reservationDetails"
+            class="reservation-summary p-3 bg-light"
+          >
+            <h6 class="mb-3">Detalhes da Reserva</h6>
+            <div class="row text-start">
+              <div class="col-12 mb-2">
+                <strong>Livro:</strong> {{ reservationDetails.bookTitle }}
+              </div>
+              <div class="col-6 mb-2">
+                <strong>Início:</strong><br />
+                <small>{{ formatDate(reservationDetails.startDate) }}</small>
+              </div>
+              <div class="col-6 mb-2">
+                <strong>Fim:</strong><br />
+                <small>{{ formatDate(reservationDetails.endDate) }}</small>
+              </div>
+              <div class="col-12">
+                <strong>Duração:</strong> {{ calculateDuration() }}
+                {{ calculateDuration() === 1 ? "dia" : "dias" }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <button type="button" class="btn btn-success" (click)="close()">
+            Continuar
+          </button>
+        </div>
+      </div>
+
+      <!-- Confirm Modal -->
+      <div *ngIf="type === 'confirm'" class="modal-confirm">
+        <div class="modal-header text-center pb-0">
+          <div class="w-100">
+            <div class="confirm-icon mb-3">
+              <i class="bi bi-exclamation-triangle-fill text-warning"></i>
+            </div>
+            <h4 class="modal-title text-warning">
+              {{ title || "Confirmar Ação" }}
+            </h4>
+          </div>
+        </div>
+        <div class="modal-body text-center">
+          <p class="text-muted mb-4">
+            {{ message || "Tem a certeza que pretende continuar?" }}
+          </p>
+
+          <div
+            *ngIf="reservationDetails"
+            class="reservation-details p-3 bg-light"
+          >
+            <h6 class="mb-3">Detalhes da Reserva</h6>
+            <div class="row text-start">
+              <div class="col-12 mb-2">
+                <strong>Livro:</strong> {{ reservationDetails.bookTitle }}
+              </div>
+              <div class="col-6 mb-2">
+                <strong>Início:</strong><br />
+                <small>{{ formatDate(reservationDetails.startDate) }}</small>
+              </div>
+              <div class="col-6 mb-2">
+                <strong>Fim:</strong><br />
+                <small>{{ formatDate(reservationDetails.endDate) }}</small>
+              </div>
+              <div class="col-12">
+                <strong>Duração:</strong> {{ calculateDuration() }}
+                {{ calculateDuration() === 1 ? "dia" : "dias" }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <button
+            type="button"
+            class="btn btn-secondary me-2"
+            (click)="close()"
+          >
+            Não
+          </button>
+          <button
+            type="button"
+            class="btn btn-warning"
+            (click)="onActionClick('confirm')"
+          >
+            Sim
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

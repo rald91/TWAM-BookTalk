@@ -1,0 +1,263 @@
+<div class="min-vh-100 d-flex flex-column min-vh-100">
+  <!-- Navbar -->
+  <app-navbar />
+
+  <!-- Main Layout with Sidebar -->
+  <div class="flex-grow-1">
+    <div class="container-fluid">
+      <div class="row flex-nowrap gap-3">
+        <!-- Sidebar -->
+        <div class="col-auto">
+          <app-sidebar></app-sidebar>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col container mt-4">
+          <!-- Book Details Content -->
+          <div class="container mt-4" *ngIf="book">
+            <div class="row">
+              <!-- Book Cover Column -->
+              <div class="col-lg-4 col-md-5 mb-4">
+                <div class="book-cover-container">
+                  <img
+                    [src]="book.imageUrl"
+                    [alt]="book.title"
+                    class="img-fluid book-cover"
+                  />
+
+                  <!-- Availability Status -->
+                  <div class="availability-badge mt-3">
+                    <span
+                      class="badge fs-6"
+                      [ngClass]="
+                        availabilityStatus === 'Disponível para Reserva'
+                          ? 'bg-success'
+                          : 'bg-danger'
+                      "
+                    >
+                      <i
+                        class="bi"
+                        [ngClass]="
+                          availabilityStatus === 'Disponível para Reserva'
+                            ? 'bi-check-circle'
+                            : 'bi-x-circle'
+                        "
+                        class="me-1"
+                      ></i>
+                      {{ availabilityStatus }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Book Information Column -->
+              <div class="col-lg-8 col-md-7">
+                <div class="book-info">
+                  <!-- Title and Author -->
+                  <h1 class="book-title mb-2">{{ book.title }}</h1>
+                  <p class="book-author text-muted mb-3">
+                    <i class="bi bi-person-lines-fill"></i>
+                    <strong
+                      >{{
+                        book.authors.length > 1 ? "Autores" : "Autor"
+                      }}:</strong
+                    >
+                    {{ getAuthorsString(book.authors) }}
+                  </p>
+
+                  <!-- Book Categories -->
+                  <div class="book-categories mb-3">
+                    <strong class="me-2">Categorias:</strong>
+                    <span
+                      class="badge bg-primary me-1"
+                      *ngFor="let category of book.categories"
+                    >
+                      {{ category }}
+                    </span>
+                  </div>
+
+                  <!-- Book Details -->
+                  <div class="book-details mb-4">
+                    <div class="row">
+                      <div class="col-sm-6">
+                        <p class="mb-2">
+                          <strong>Editora:</strong> {{ book.publisher }}
+                        </p>
+                        <p class="mb-2">
+                          <strong>Data de Publicação:</strong>
+                          {{ book.publishedDate | date : "dd/MM/yyyy" }}
+                        </p>
+                      </div>
+                      <div class="col-sm-6">
+                        <p class="mb-2">
+                          <strong>Idioma:</strong>
+                          {{
+                            book.language === "pt" ? "Português" : book.language
+                          }}
+                        </p>
+                        <p class="mb-2">
+                          <strong>ISBN:</strong> {{ book.isbn }}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Rating Section -->
+                  <div class="rating-section mb-3" *ngIf="averageRating > 0">
+                    <div>
+                      <span class="me-2"><strong>Avaliação:</strong></span>
+                      <div class="stars me-2">
+                        <span
+                          *ngFor="let star of getStarsArray(averageRating)"
+                          [class]="star ? 'text-warning' : 'text-muted'"
+                          >★</span
+                        >
+                      </div>
+                      <span class="text-muted">({{ averageRating }}/5)</span>
+                    </div>
+                  </div>
+
+                  <!-- Active Reservation -->
+                  <div
+                    class="active-reservation mb-4"
+                    *ngIf="hasActiveReservation()"
+                  >
+                    <div class="alert alert-success">
+                      <div class="mb-2">
+                        <i class="bi bi-check-circle me-2"></i>
+                        <strong>Livro reservado!</strong>
+                        <div class="mt-1">
+                          <small *ngIf="getActiveReservation()">
+                            Reservado de
+                            {{
+                              getActiveReservation()?.startDate
+                                | date : "dd/MM/yyyy"
+                            }}
+                            a
+                            {{
+                              getActiveReservation()?.endDate
+                                | date : "dd/MM/yyyy"
+                            }}
+                          </small>
+                        </div>
+                      </div>
+                      <button
+                        class="btn btn-outline-danger"
+                        (click)="cancelReservation()"
+                      >
+                        Cancelar Reserva
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Action Buttons -->
+                  <div class="action-buttons mb-4">
+                    <button
+                      class="btn btn-primary me-3"
+                      (click)="reserveBook()"
+                      *ngIf="!hasActiveReservation()"
+                    >
+                      <i class="bi bi-calendar-plus"></i>
+                      Agendar Reserva
+                    </button>
+                    <button
+                      class="btn btn-outline-secondary"
+                      (click)="showReviewForm = true"
+                    >
+                      <i class="bi bi-star"></i>
+                      Avaliar Livro
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Book Description Section -->
+            <div class="row">
+              <div class="col-12">
+                <div class="book-description-section">
+                  <div class="section-title mb-3 h3">
+                    <i class="bi bi-book-open"></i>
+                    Sinopse
+                  </div>
+                  <div class="description-content">
+                    <p class="book-description-text">{{ book.description }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reviews Section -->
+            <div class="row mt-4">
+              <div class="col-12">
+                <div class="reviews-section">
+                  <div class="section-title mb-3 h3">
+                    Avaliações dos Leitores
+                  </div>
+
+                  <!-- Reviews -->
+                  <div
+                    class="review-card mb-3 p-3 border rounded"
+                    *ngFor="let review of reviews"
+                  >
+                    <div class="review-header mb-2">
+                      <div class="reviewer-info">
+                        <strong>{{ review.reviewerName }}</strong>
+                        <span class="text-muted ms-2">{{
+                          review.reviewDate
+                        }}</span>
+                      </div>
+                      <div class="review-rating">
+                        <span class="text-warning">
+                          {{ "★".repeat(review.rating)
+                          }}{{ "☆".repeat(5 - review.rating) }}
+                        </span>
+                      </div>
+                    </div>
+                    <p class="review-text">{{ review.reviewText }}</p>
+                  </div>
+
+                  <!-- View More Reviews Button -->
+                  <div class="text-center">
+                    <button class="btn btn-outline-primary">
+                      Ver Mais Avaliações
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book Reservation Modal -->
+          <app-book-reservation
+            *ngIf="showCalendar"
+            [bookTitle]="book?.title || ''"
+            (dateSelected)="onDateSelected($event)"
+            (cancelled)="onCalendarCancelled()"
+          >
+          </app-book-reservation>
+
+          <!-- Reservation Feedback Modal -->
+          <app-reservation-feedback
+            [show]="showFeedback"
+            [type]="feedbackType"
+            [title]="feedbackTitle"
+            [message]="feedbackMessage"
+            [reservationDetails]="feedbackReservation"
+            (closed)="onFeedbackClosed()"
+            (actionClicked)="onFeedbackAction($event)"
+          >
+          </app-reservation-feedback>
+          <!-- Formulário de Nova Review -->
+          <app-review-form
+            *ngIf="showReviewForm && book"
+            [book]="book"
+          ></app-review-form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <app-footer />
+</div>

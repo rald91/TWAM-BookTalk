@@ -1,0 +1,75 @@
+<div
+  *ngIf="show"
+  class="modal fade show d-block"
+  tabindex="-1"
+  style="background-color: rgba(0, 0, 0, 0.5)"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <!-- Success Modal -->
+      <div *ngIf="type === 'success'" class="modal-success">
+        <div class="modal-header text-center pb-0">
+          <div class="w-100">
+            <div class="success-icon mb-3">
+              <i class="bi bi-check-circle-fill text-success"></i>
+            </div>
+            <h4 class="modal-title text-success mb-4">
+              {{ title || "Livro adicionado com sucesso!" }}
+            </h4>
+          </div>
+        </div>
+        <div class="modal-body text-center">
+          <p class="text-muted mb-4">
+            {{ message || "O livro foi adicionado ao catálogo." }}
+          </p>
+          <div *ngIf="book" class="book-details-modal p-3 mt-3 text-start">
+            <div class="row">
+              <div class="col-md-4 text-center mb-3 mb-md-0">
+                <img
+                  [src]="book.imageUrl || 'assets/placeholder.jpg'"
+                  alt="Capa do livro"
+                  class="img-fluid"
+                />
+              </div>
+              <div class="col-md-8">
+                <div class="mb-4 h5">{{ book.title }}</div>
+                <p class="mb-2">
+                  <strong>Autor:</strong>
+                  {{ book.authors?.join(", ") || "Desconhecido" }}
+                </p>
+                <p class="mb-2">
+                  <strong>Editora:</strong> {{ book.publisher || "-" }}
+                </p>
+                <p class="mb-2">
+                  <strong>Ano:</strong> {{ book.publishedDate || "-" }}
+                </p>
+                <p class="mb-2">
+                  <strong>Categoria:</strong>
+                  {{ book.categories?.join(", ") || "-" }}
+                </p>
+                <p class="mb-2">
+                  <strong>Idioma:</strong> {{ book.language || "-" }}
+                </p>
+                <p class="mb-2">
+                  <strong>ISBN:</strong> {{ book.isbn || "-" }}
+                </p>
+                <p class="mb-1">
+                  <strong>Sinopse:</strong>
+                </p>
+                <p class="mb-2">
+                  {{ book.description || "-" }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-center">
+          <button type="button" class="btn btn-success" (click)="close()">
+            <i class="bi bi-check-lg me-2"></i>
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

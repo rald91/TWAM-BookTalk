@@ -1,0 +1,17 @@
+/* Welcome section styling */
+.title-underline {
+  border: none;
+  height: 2px;
+  background-color: #0058ad;
+  margin-bottom: 20px;
+}
+
+/* Clickable title styling */
+.clickable-title {
+  cursor: pointer;
+  color: #0056b3;
+}
+.clickable-title:hover {
+  color: #004085;
+  text-decoration: underline;
+}

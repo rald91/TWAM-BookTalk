@@ -1,0 +1,52 @@
+<div class="min-vh-100 d-flex flex-column min-vh-100">
+  <!-- Navbar -->
+  <app-navbar />
+
+  <!-- Main Layout with Sidebar -->
+  <div class="flex-grow-1">
+    <div class="container-fluid">
+      <div class="row flex-nowrap gap-3">
+        <!-- Sidebar -->
+        <div class="col-auto">
+          <app-sidebar></app-sidebar>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col container mt-4 me-3">
+          <h2>Adicionar Livro</h2>
+          <hr class="title-underline" />
+
+          <div class="tabs d-flex border-bottom mb-4">
+            <button
+              class="btn flex-fill py-3 fs-5"
+              [ngClass]="{ active: source === 'google' }"
+              (click)="setSource('google')"
+            >
+              <i class="bi bi-search"></i> Google Books API
+            </button>
+
+            <button
+              class="btn flex-fill py-3 fs-5"
+              [ngClass]="{ active: source === 'manual' }"
+              (click)="setSource('manual')"
+            >
+              <i class="bi bi-plus-lg"></i> Adicionar Manualmente
+            </button>
+          </div>
+
+          <div class="content px-0">
+            <app-book-add-google
+              *ngIf="source === 'google'"
+            ></app-book-add-google>
+            <app-book-add-manual
+              *ngIf="source === 'manual'"
+            ></app-book-add-manual>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <app-footer />
+</div>

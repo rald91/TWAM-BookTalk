@@ -1,0 +1,164 @@
+/* Book Details Page Styles */
+
+/* Breadcrumb cursor */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Book Cover Styles */
+.book-cover-container {
+  text-align: center;
+}
+
+.book-cover {
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.availability-badge {
+  text-align: center;
+}
+
+/* Book Information Styles */
+.book-title {
+  color: #495057;
+  font-weight: 700;
+}
+
+.book-author {
+  font-size: 1.1rem;
+}
+
+/* Book Categories */
+.book-categories .badge {
+  font-size: 0.85rem;
+  padding: 0.5rem 0.75rem;
+}
+
+/* Book Details Grid */
+.book-details p {
+  margin-bottom: 0.5rem;
+  color: #495057;
+}
+
+.book-details strong {
+  color: #212529;
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.action-buttons {
+  padding-top: 1rem;
+  border-top: 1px solid #e9ecef;
+}
+
+.action-buttons .btn {
+  font-weight: 500;
+  border-radius: 6px;
+}
+
+/* Section Titles */
+.section-title {
+  color: #495057;
+  font-weight: 600;
+  border-bottom: 2px solid #0058ad;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.book-description-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #495057;
+  margin-bottom: 0;
+  text-align: justify;
+}
+
+/* Reviews Section */
+.reviews-section {
+  margin-top: 2rem;
+}
+
+.review-card {
+  background-color: #ffffff;
+  border: 1px solid #e9ecef;
+}
+
+.review-header {
+  border-bottom: 1px solid #f8f9fa;
+  padding-bottom: 0.5rem;
+}
+
+.reviewer-info strong {
+  color: #495057;
+  font-weight: 600;
+}
+
+.review-rating {
+  font-size: 0.9rem;
+}
+
+.review-text {
+  color: #6c757d;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* Large Icon for Error States */
+.large-icon {
+  font-size: 3rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .book-title {
+    font-size: 1.75rem;
+  }
+
+  .action-buttons .btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  .action-buttons .btn:last-child {
+    margin-bottom: 0;
+  }
+
+  .book-details .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .book-details .col-sm-6 {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .book-cover {
+    max-height: 350px;
+  }
+
+  .book-title {
+    font-size: 1.5rem;
+  }
+
+  .book-author {
+    font-size: 1rem;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+  }
+
+  .description-content {
+    padding: 1rem;
+  }
+
+  .review-card {
+    margin-bottom: 1rem;
+    padding: 1rem;
+  }
+}
